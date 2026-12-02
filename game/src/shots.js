@@ -35,9 +35,10 @@ function plantAllStages(s, rng) {
   }
 }
 
-// The gardener pours over plot 7 (middle bed) with droplets in the air.
+// The gardener pours over plot 7 (bottom-middle bed, right in front of
+// him) with droplets in the air.
 function setPouring(s) {
-  const p = plotRect(2, 1);
+  const p = plotRect(2, 2);
   s.pouring = { x: p.x + p.w / 2, y: p.y + p.h / 2 };
   s.selectedTool = 'can';
   s.canWater = 8;
@@ -96,9 +97,9 @@ export function sceneMoon(seed) {
   s.harvest = { frostbell: 2, moonpetal: 1 };
   s.journal = { frostbell: true, moonpetal: true, dewmint: true };
   const plan = [
-    ['frostbell', 6], ['frostbell', 3], ['moonpetal', 5], ['glowcap', 3], ['frostbell', 1],
-    ['moonpetal', 2], ['frostbell', 6], ['glowcap', 1], ['moonpetal', 4], ['frostbell', 0],
-    ['frostbell', 4], ['moonpetal', 3], ['glowcap', 2], ['frostbell', 2], ['moonpetal', 1],
+    ['frostbell', 6], ['frostbell', 3], ['moonpetal', 5], ['glowcap', 3], ['frostbell', 3],
+    ['moonpetal', 3], ['frostbell', 6], ['glowcap', 2], ['moonpetal', 4], ['frostbell', 2],
+    ['frostbell', 4], ['moonpetal', 3], ['glowcap', 2], ['frostbell', 3], ['moonpetal', 2],
   ];
   for (let i = 0; i < 15; i++) {
     const p = s.plots[i];

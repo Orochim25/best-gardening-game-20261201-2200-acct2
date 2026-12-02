@@ -208,26 +208,27 @@ function loadShowcaseScene(name) {
   state.clock = state.clock; // frozen by the scene
   // Seed the ambient particles deterministically.
   const rng = () => 0.5;
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 44; i++) {
     particles.pollen.push({
-      x: 80 + ((i * 137) % 1120), y: 120 + ((i * 89) % 420),
-      vx: 8, vy: -5, size: 2, tw: i, color: i % 2 ? '#ffe9a8' : '#c9a6ff',
+      x: 60 + ((i * 137) % 1160), y: 110 + ((i * 89) % 440),
+      vx: 8, vy: -5, size: 2.4, tw: i, color: i % 2 ? '#ffe9a8' : '#c9a6ff',
     });
   }
-  for (let i = 0; i < 8; i++) {
-    particles.fireflies.push({ x: 200 + i * 110, y: 300 + (i % 3) * 80, vx: 0, vy: 0, phase: i * 0.8, size: 2.5 });
+  for (let i = 0; i < 16; i++) {
+    particles.fireflies.push({ x: 150 + i * 72, y: 280 + (i % 4) * 90, vx: 0, vy: 0, phase: i * 0.8, size: 3 });
   }
   if (state.harvestFlash) {
     spawnSparkle(particles, state.harvestFlash.x, state.harvestFlash.y, '#c9a6ff');
+    spawnSparkle(particles, state.harvestFlash.x + 46, state.harvestFlash.y + 8, '#ffd76a');
     spawnFloater(particles, state.harvestFlash.x, state.harvestFlash.y - 20, state.harvestFlash.text, state.harvestFlash.color);
   }
   if (state.pouring) {
-    // A visible pour stream: four splash bursts along the arc from the
-    // can tip down to the bed, frozen in place for the screenshot.
+    // Splash texture at the landing plot; the visible pour stream itself
+    // is drawn explicitly by drawPourStream in render.js.
     // Deterministic LCG so every capture of the scene matches.
     let rs = 7;
     const rng = () => { rs = (rs * 1664525 + 1013904223) >>> 0; return rs / 4294967296; };
-    for (const [px, py] of [[596, 470], [612, 510], [626, 550], [640, 590]]) {
+    for (const [px, py] of [[618, 576], [604, 574]]) {
       spawnSplash(particles, px, py, rng);
     }
   }

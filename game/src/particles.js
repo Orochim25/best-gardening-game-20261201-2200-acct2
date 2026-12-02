@@ -85,7 +85,7 @@ export function updateParticles(store, dt, time, w, h, rng) {
     f.y -= 28 * dt;
   }
   store.floaters = store.floaters.filter((f) => f.life > 0);
-  if (store.pollen.length < 26) spawnPollen(store, rand, w, h);
+  if (store.pollen.length < 60) spawnPollen(store, rand, w, h);
   for (const p of store.pollen) {
     p.x += p.vx * dt;
     p.y += p.vy * dt;
@@ -93,7 +93,7 @@ export function updateParticles(store, dt, time, w, h, rng) {
     if (p.x > w + 10) { p.x = -10; p.y = 120 + rand() * (h - 200); }
     if (p.y < 60) p.y = h - 120;
   }
-  if (store.fireflies.length < 10) spawnFireflies(store, rand, w, h);
+  if (store.fireflies.length < 22) spawnFireflies(store, rand, w, h);
   for (const f of store.fireflies) {
     f.phase += dt * 1.5;
     f.x += Math.sin(f.phase * 0.7) * 12 * dt;
@@ -128,7 +128,7 @@ export function drawParticles(ctx, store, time) {
     ctx.fill();
     ctx.globalAlpha = glow * 0.25;
     ctx.beginPath();
-    ctx.arc(f.x, f.y, f.size * 3, 0, Math.PI * 2);
+    ctx.arc(f.x, f.y, f.size * 4, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
